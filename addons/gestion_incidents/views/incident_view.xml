@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vue tree -->
+    <record id="view_incident_tree" model="ir.ui.view">
+        <field name="name">incident.tree</field>
+        <field name="model">gestion.incident</field>
+        <field name="arch" type="xml">
+            <tree string="Incidents">
+                <field name="name"/>
+                <field name="etat"/>
+                <field name="date_creation"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue form -->
+    <record id="view_incident_form" model="ir.ui.view">
+        <field name="name">incident.form</field>
+        <field name="model">gestion.incident</field>
+        <field name="arch" type="xml">
+            <form string="Incident">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="etat"/>
+                        <field name="date_creation"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_incident" model="ir.actions.act_window">
+        <field name="name">Incidents</field>
+        <field name="res_model">gestion.incident</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_incident_root" name="Gestion des Incidents"/>
+    <menuitem id="menu_incident" name="Incidents" parent="menu_incident_root" action="action_incident"/>
+</odoo>
